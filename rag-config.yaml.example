@@ -1,0 +1,60 @@
+# ==========================================
+# Drop-in RAG Backend Configuration Template
+# ==========================================
+# This file defines settings for the web API, vector storage databases,
+# document text chunking boundaries, and AI model parameters.
+#
+# To use: Copy this file to `rag-config.yaml` and modify values.
+
+app:
+  host: "0.0.0.0"
+  port: 8000
+  api_key: ""  # Optional secret key to secure your API (leave blank to disable auth)
+
+vector_store:
+  provider: "chroma"  # Options: "chroma" | "qdrant"
+  
+  chroma:
+    persist_directory: "./data/chroma"
+    
+  qdrant:
+    url: "http://localhost:6333"
+    api_key: ""
+    collection_name: "rag_documents"
+
+embeddings:
+  provider: "ollama"  # Options: "ollama" | "openai" | "sentence-transformers"
+  
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "nomic-embed-text"
+    
+  openai:
+    api_key: ""       # Falls back to OPENAI_API_KEY environment variable if blank
+    model: "text-embedding-3-small"
+    
+  sentence_transformers:
+    model_name: "all-MiniLM-L6-v2"
+
+generator:
+  provider: "ollama"  # Options: "ollama" | "openai" | "anthropic"
+  
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "llama3"   # Name of the pulled model on your local machine
+    temperature: 0.0
+    
+  openai:
+    api_key: ""       # Falls back to OPENAI_API_KEY environment variable if blank
+    model: "gpt-4o-mini"
+    temperature: 0.0
+    
+  anthropic:
+    api_key: ""       # Falls back to ANTHROPIC_API_KEY environment variable if blank
+    model: "claude-3-5-sonnet-20240620"
+    temperature: 0.0
+
+chunking:
+  chunk_size: 500     # Number of characters per split segment
+  chunk_overlap: 50   # Overlapping characters between adjacent segments
+  strategy: "recursive"  # Options: "recursive" | "character"
